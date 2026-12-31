@@ -2,6 +2,10 @@ name: Update README
 
 # Rebuilds README.md from the templates (*.xml) whenever one is added or changed, so a new app
 # shows up in the list without editing the README by hand.
+# main only takes direct pushes from an administrator, and GITHUB_TOKEN is not one, so this needs
+# the secret TEMPLATES_TOKEN in this repository: the same kind of token that the apps use to copy
+# their templates (a fine-grained token of an administrator, "Contents: Read and write" on this
+# repository only).
 
 on:
   push:
@@ -9,8 +13,9 @@ on:
     paths: ["*.xml", ".github/scripts/update_readme.py", ".github/workflows/update-readme.yml"]
   workflow_dispatch:
 
+# Read-only GITHUB_TOKEN; the push uses TEMPLATES_TOKEN
 permissions:
-  contents: write
+  contents: read
 
 # Two apps pushing their templates at once: one run at a time, the later one sees both
 concurrency:
@@ -24,18 +29,25 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: main
+          persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.14"
       - run: python .github/scripts/update_readme.py
       - name: Commit README
+        env:
+          TOKEN: ${{ secrets.TEMPLATES_TOKEN }}
         run: |
           git add README.md
           if git diff --cached --quiet; then
             echo "README unchanged"
             exit 0
           fi
+          if [ -z "$TOKEN" ]; then
+            echo "::error::Secret TEMPLATES_TOKEN is not set"
+            exit 1
+          fi
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -m "Update README from templates"
           git pull --rebase origin main
-          git push origin HEAD:main
+          git push "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
