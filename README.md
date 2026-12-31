@@ -6,7 +6,8 @@ Templates for Unraid's Community Applications.
 |---|---|
 | [Accounts Balance Tracker](https://github.com/dodert/accounts-balance-tracker) | Self-hosted tracker of your accounts balances over time: bank, savings, investment, pension, crypto, cash and loans. |
 | [Game Library Manager](https://github.com/dodert/game-library-manager) | Self-hosted video game collection manager (physical and digital, every console and PC) with cover art and metadata from IGDB, SteamGridDB, Steam and ScreenScraper. |
-| [Webosbrew Apps Json](https://github.com/dodert/webosbrew-apps-json) | Generates and serves an up-to-date apps.json of the webOS Homebrew apps (webosbrew/apps-repo), with the latest version, ipkUrl and ipkHash of each app. |
+| [Retro Party Manager](https://github.com/dodert/retro-party-manager) | Self-hosted web app to record scores and see rankings at retro gaming parties. |
+| [Webosbrew Apps Json](https://github.com/dodert/webosbrew-apps-json) | Self-hosted backup of the webOS Homebrew app list (webosbrew/apps-repo), to run on your Unraid server or in your own container. |
 
 ## Install
 
@@ -23,6 +24,12 @@ mkdir -p /boot/config/plugins/dockerMan/templates-user && curl -fsSL https://raw
 
 ```bash
 mkdir -p /boot/config/plugins/dockerMan/templates-user && curl -fsSL https://raw.githubusercontent.com/dodert/unraid-templates/main/game-library-manager.xml -o /boot/config/plugins/dockerMan/templates-user/my-game-library-manager.xml
+```
+
+**Retro Party Manager**
+
+```bash
+mkdir -p /boot/config/plugins/dockerMan/templates-user && curl -fsSL https://raw.githubusercontent.com/dodert/unraid-templates/main/retro-party-manager.xml -o /boot/config/plugins/dockerMan/templates-user/my-retro-party-manager.xml
 ```
 
 **Webosbrew Apps Json**
